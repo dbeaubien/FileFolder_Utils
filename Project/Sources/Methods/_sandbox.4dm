@@ -1,6 +1,6 @@
 //%attributes = {}
 
-
+CSV__UnitTests()
 ARRAY TEXT:C222($select_document; 0)
 var $t : Text
 $t:=Select document:C905(124; ""; "Select the file to import"; Use sheet window:K24:11; $select_document)

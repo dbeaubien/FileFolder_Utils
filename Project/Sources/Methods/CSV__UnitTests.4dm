@@ -152,6 +152,28 @@ Case of
 		UnitTest_AssertEqualText("1,\"Beaubien "+Char:C90(Carriage return:K15:38)+"Dani\",2020-01-02"+$eol2; \
 			CSV_LineFromCollection(New collection:C1472($n1; $cr1; $d1); $eol2); "long, embedded cr2, date")
 		
+		// Task 9809: a text value a spreadsheet would run as a formula gains a leading '; a plain
+		// number, a trigger after the first character, and a number value do not.
+		var $lead; $line; $expected : Text
+		var $csvCase : Object
+		var $csvCases : Collection:=[\
+			{in: "=1+2\";=1+2"; out: "\"'=1+2\"\";=1+2\""}; \
+			{in: "-"; out: "\"'-\""}; \
+			{in: "a=1, b-2 @home"; out: "\"a=1, b-2 @home\""}; \
+			{in: "-5"; out: "\"-5\""}; \
+			{in: "-1,234.56"; out: "\"-1,234.56\""}]
+		For each ($lead; ["="; "+"; "-"; "@"; "\t"; "\r"; "\n"; "＝"; "＋"; "－"; "＠"])
+			$csvCases.push({in: $lead+"cmd"; out: "\"'"+$lead+"cmd\""})
+		End for each
+		For each ($csvCase; $csvCases)
+			$line:=CSV_LineFromCollection([$csvCase.in; -5]; $eol1)
+			$expected:=$csvCase.out+",-5"+$eol1
+			// ⚠ Compared by character code: in 4D's = an @ is a wildcard, so AssertEqualText passes a missing '.
+			UnitTest_AssertTrue((Length:C16($line)=Length:C16($expected)) && (Position:C15($expected; $line; 1; *)=1); \
+				"CSV_LineFromCollection(["+JSON Stringify:C1217($csvCase.in)+"; -5]) gave "+JSON Stringify:C1217($line))
+		End for each
+
+		
 		
 	: ($action="CSV_LineIsComplete")
 		UnitTest_AssertTrue(CSV_LineIsComplete(""; ","))
