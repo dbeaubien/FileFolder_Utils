@@ -6,6 +6,8 @@
 //   properly formatted CSV line.
 //   The csv line will end with the EOL.
 //   NOTE: 4D time scalars are converted to longints.
+//   A text value a spreadsheet would run as a formula gains a leading ' (OWASP CSV
+//   Injection, as IH_Core's STR_CSV_Encode); a plain number does not.
 //
 #DECLARE($collection : Collection; $eol : Text)->$csvLine : Text
 // ----------------------------------------------------
@@ -31,6 +33,9 @@ For each ($item; $collection)
 			$someText:=$item
 			If ($someText="@\"@")
 				$someText:=Replace string:C233($someText; "\""; "\"\""; *)
+			End if 
+			If (Match regex:C1019("^[=+\\-@\\t\\r\\n＝＋－＠]"; $someText; 1)) && (Not:C34(Match regex:C1019("^[-+]?[0-9.,]+$"; $someText; 1)))  // Task 9809
+				$someText:="'"+$someText  // Task 9809
 			End if 
 			$csvLine:=$csvLine+"\""+$someText+"\""
 			
