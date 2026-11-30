@@ -1,11 +1,11 @@
 ﻿{
 	"author": "Dani Beaubien",
 	"copyrights": "Open Source",
-	"version": "Build 2026115",
-	"buildDate": "2026-11-05",
+	"version": "Build 20261130",
+	"buildDate": "2026-11-30",
 	"url": "https://github.com/4D-Open-Source/FileFolder_Utils",
 	"manifestFormatVersion": "1.0",
-	"buildWith4DVersion": "v21.2 final (build 100611)",
+	"buildWith4DVersion": "v21.2 final (build 100653)",
 	"methodList": [
 		"CSV_LineFromCollection",
 		"CSV_LineFromFieldCollection",
